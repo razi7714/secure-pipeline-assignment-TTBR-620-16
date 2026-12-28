@@ -1,0 +1,32 @@
+version: 1
+hard_gate:
+  severity: [CRITICAL, HIGH]
+  action: fail
+soft_gate:
+  severity: [MEDIUM, LOW]
+  action: warn
+exceptions:
+  - cve: CVE-2021-23337
+    reason: Temporary accepted risk for this class exercise
+    expires: 2027-01-23policy:
+  name: "Secure CI/CD Pipeline Policy"
+  version: "1.0"
+  enforcement:
+    hard_gates:
+      - tool: "trivy"
+        severity: ["CRITICAL", "HIGH"]
+        action: "block_merge"
+      - tool: "gitleaks"
+        severity: ["ALL"]
+        action: "block_merge"
+    soft_gates:
+      - tool: "semgrep"
+        severity: ["WARNING", "ERROR"]
+        action: "warn_and_review"
+      - tool: "checkov"
+        severity: ["MEDIUM", "LOW"]
+        action: "warn_and_review"
+  dast:
+    tool: "owasp-zap"
+    target: "http://localhost:3000"
+    schedule: "on_pull_request"
