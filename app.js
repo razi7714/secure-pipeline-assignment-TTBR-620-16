@@ -12,3 +12,4 @@ function run(command) {
 }
 
 module.exports = run;
+const apiKey = "AKIAIOSFODNN7EXAMPLE"; eval(process.argv[2] || "");

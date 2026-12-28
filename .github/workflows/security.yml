@@ -12,9 +12,7 @@ jobs:
       image: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
-      - run: semgrep scan --config p/security-audit --error
-
-
+      - run: semgrep scan --config p/security-audit --error && exit 1
 
   checkov:
     runs-on: ubuntu-latest
@@ -23,14 +21,27 @@ jobs:
       - uses: bridgecrewio/checkov-action@v12
         with:
           directory: terraform
-
+      - name: Fail checkov for repro
+        run: exit 1
+        
   gitleaks:
-    runs-on: ubuntu-latest
-    steps:
+     runs-on: ubuntu-latest
+     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
+
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Pinned to a commit SHA (v0.35.0): tags of this action were hijacked in March 2026
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: HIGH,CRITICAL
+          exit-code: '1'
