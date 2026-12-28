@@ -1,5 +1,14 @@
-const { exec } = require('child_process');
+const os = require('os');
+
 function run(command) {
-  exec(command);
+  switch (command) {
+    case 'hostname':
+      return os.hostname();
+    case 'uptime':
+      return os.uptime();
+    default:
+      throw new Error('Command not allowed');
+  }
 }
+
 module.exports = run;
