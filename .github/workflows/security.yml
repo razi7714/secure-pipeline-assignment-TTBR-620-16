@@ -6,8 +6,7 @@ permissions:
   contents: read
   pull-requests: read
 jobs:
-
-    semgrep:
+  semgrep:
     runs-on: ubuntu-latest
     container:
       image: semgrep/semgrep
@@ -33,8 +32,7 @@ jobs:
       - uses: bridgecrewio/checkov-action@v12
         with:
           directory: terraform
-          skip_check: CKV2_AWS_5
-          
+
   gitleaks:
     runs-on: ubuntu-latest
     steps:
@@ -44,3 +42,4 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          
